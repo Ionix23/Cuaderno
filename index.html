@@ -194,6 +194,18 @@ table.wk tr.brk td{background:#FAF7EF;color:#8A6206;font-size:11px;text-align:ce
 .sp-min::-webkit-outer-spin-button,.sp-min::-webkit-inner-spin-button{-webkit-appearance:none}
 .sp-unit{font-size:11px;color:var(--muted);padding:0 8px 0 2px}
 .sp-del{flex:none}
+.sp-more{flex:none;font-size:15px}
+.sp-more.has{background:var(--accent-soft)}
+.sp-more.on{outline:2px solid var(--accent)}
+.sp-x{margin:-2px 0 10px 30px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.sp-xl{flex-basis:100%;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sp-xg,.sp-xs,.sp-xn{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-xs .inp,.sp-xn .inp{flex:1 1 100%}
+.sp-gc{border:1px solid var(--rule);background:#fff;border-radius:20px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.sp-gc.on{background:var(--sc);border-color:var(--sc);color:#fff;font-weight:700}
+.ses-proj{margin-left:8px}
+.dev-grp{margin-right:6px}
+.day-actions .btn+.btn{margin-left:6px}
 .dev-list{margin:2px 0;padding-left:20px}
 .dev-list li{margin-bottom:4px}
 .dev-min{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:#7A5A10;background:#FCF6E8;border:1px solid #EEDCA8;border-radius:20px;padding:0 8px;margin-left:7px;line-height:18px;vertical-align:middle}
@@ -669,12 +681,93 @@ body:has(.board-mode:not(.bd-min)) #pinLock{z-index:2000}
 .board-mode .bd-whb .bd-go{font-size:22px;padding:10px 22px}
 .board-mode .bd-whres{font-size:30px;font-weight:800;color:#fff}
 .board-mode .bd-whres.pop{animation:bdpop .5s ease}
+.board-mode .bd-whe{display:flex;align-items:center;gap:12px;font-size:17px;color:#A8C2B6;min-height:34px}
+.board-mode .bd-whe button{height:34px;min-width:40px;font-size:18px}
 /* semáforo */
 .board-mode .bd-lgt{position:absolute;inset:0;background:#1B1F1D;border-radius:24cqmin;border:4px solid #2B332F;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .board-mode .bd-lamp{width:min(72cqw,28cqh);height:min(72cqw,28cqh);border-radius:50%;border:0;cursor:pointer;opacity:.2;transition:opacity .2s,box-shadow .2s}
 .board-mode .bd-lamp.red{background:#FF4D3D}.board-mode .bd-lamp.amber{background:#FFB300}.board-mode .bd-lamp.green{background:#2EDB6B}
 .board-mode .bd-lamp.on{opacity:1}
 .board-mode .bd-lamp.red.on{box-shadow:0 0 40px 10px rgba(255,77,61,.6)}.board-mode .bd-lamp.amber.on{box-shadow:0 0 40px 10px rgba(255,179,0,.55)}.board-mode .bd-lamp.green.on{box-shadow:0 0 40px 10px rgba(46,219,107,.5)}
+/* Proyectar sesión */
+.pj{position:fixed;inset:0;z-index:2050;background:color-mix(in srgb,var(--pa) 7%,#F5F6F8);color:#1B2330;overflow:auto;font-family:var(--font-ui);-webkit-user-select:none;user-select:none}
+.pj-in{min-height:100%;max-width:1680px;margin:0 auto;padding:clamp(14px,2.2vw,34px) clamp(14px,2.6vw,44px);display:flex;flex-direction:column;gap:clamp(10px,1.4vw,20px);box-sizing:border-box}
+.pj-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.pj-ttl h1{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.4vw,40px);font-weight:800;line-height:1.1}
+.pj-ttl span{display:block;color:#5F6B7A;font-size:clamp(13px,1vw,17px);margin-top:3px}
+.pj-sl{color:#5F6B7A;font-size:clamp(14px,1.1vw,19px);white-space:nowrap}
+.pj-sl b{color:#1B2330;font-family:var(--font-display);font-size:1.45em;margin-left:6px;font-variant-numeric:tabular-nums}
+.pj-bar{display:flex;gap:6px;height:12px}
+.pj-bar i{position:relative;overflow:hidden;border-radius:99px;background:#D8DDE4;min-width:8px}
+.pj-bar i.done{background:color-mix(in srgb,var(--pa) 55%,#fff)}
+.pj-bar i.cur{background:color-mix(in srgb,var(--pa) 22%,#fff);box-shadow:0 0 0 2px var(--pa)}
+.pj-bar u{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pa);transition:width .25s linear}
+.pj-main{flex:1;display:grid;grid-template-columns:minmax(230px,24%) 1fr;gap:clamp(12px,1.6vw,26px);min-height:0}
+.pj-list{list-style:none;margin:0;padding:2px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pj-list button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:14px;padding:11px 12px;font:inherit;font-size:clamp(14px,1.05vw,18px);font-weight:700;color:#1B2330;cursor:pointer;text-align:left;box-shadow:var(--bevel,0 1px 2px rgba(0,0,0,.08))}
+.pj-list button:hover{background:color-mix(in srgb,var(--pa) 6%,#fff)}
+.pj-list button.cur{box-shadow:0 0 0 3px var(--pa),0 6px 16px color-mix(in srgb,var(--pa) 25%,transparent)}
+.pj-list button.done{opacity:.55}
+.pj-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:color-mix(in srgb,var(--gc,#8A94A6) 18%,#fff);color:color-mix(in srgb,var(--gc,#5F6B7A) 85%,#000)}
+.pj-list .cur .pj-n{background:var(--pa);color:#fff}
+.pj-lt{flex:1;min-width:0;line-height:1.2}
+.pj-lg{flex:none;font-size:18px}
+.pj-lm{flex:none;color:#5F6B7A;font-weight:600;font-size:.9em;white-space:nowrap}
+.pj-card{position:relative;background:#fff;border-radius:28px;border:3px solid var(--pa);padding:clamp(18px,2.4vw,40px);display:flex;flex-direction:column;gap:clamp(12px,1.6vw,24px);min-height:0;box-shadow:0 14px 40px color-mix(in srgb,var(--pa) 18%,transparent)}
+.pj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.pj-grp{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--gc) 15%,#fff);color:color-mix(in srgb,var(--gc) 85%,#000);border-radius:99px;padding:6px 14px;font-weight:800;font-size:clamp(13px,1.1vw,19px);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.pj-head h2{margin:0;font-family:var(--font-display);font-size:clamp(28px,3.4vw,64px);font-weight:800;line-height:1.05}
+.pj-clock{flex:none;font-family:var(--font-display);font-weight:800;font-size:clamp(64px,9vw,180px);line-height:.9;color:var(--pa);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pj-prog{height:14px;border-radius:99px;background:color-mix(in srgb,var(--pa) 14%,#fff);overflow:hidden}
+.pj-prog u{display:block;height:100%;width:0;background:var(--pa);border-radius:99px;transition:width .25s linear}
+.pj-steps{flex:1;display:grid;gap:clamp(10px,1.2vw,20px);min-height:clamp(150px,22vh,320px)}
+.pj-steps.n1{grid-template-columns:1fr}.pj-steps.n2{grid-template-columns:repeat(2,1fr)}.pj-steps.n3{grid-template-columns:repeat(3,1fr)}.pj-steps.n4{grid-template-columns:repeat(4,1fr)}
+.pj-step{background:color-mix(in srgb,var(--pa) 13%,#fff);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 color-mix(in srgb,var(--pa) 14%,transparent)}
+.pj-si{font-size:clamp(40px,5vw,96px);line-height:1.05;margin-bottom:6px;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",system-ui}
+.pj-step b{font-family:var(--font-display);font-size:clamp(22px,2.4vw,46px);line-height:1.05}
+.pj-step span{font-size:clamp(16px,1.6vw,30px);color:#3D4757;line-height:1.15}
+.pj-up{display:none;text-align:center;font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,54px);color:#C62828}
+.pj-card.over{border-color:#C62828}
+.pj-card.over .pj-clock{color:#C62828;animation:pjblink 1s steps(2) infinite}
+.pj-card.over .pj-up{display:block}
+.pj-card.over .pj-prog u{background:#C62828}
+@keyframes pjblink{50%{opacity:.35}}
+.pj-fin{flex:1;display:grid;place-items:center;font-family:var(--font-display);font-size:clamp(34px,4vw,72px);font-weight:800;color:var(--pa)}
+.pj-notes{background:#FFF8E1;border-left:5px solid #E4A11B;border-radius:12px;padding:12px 16px;font-size:clamp(15px,1.15vw,20px)}
+.pj-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pj button{font-family:inherit}
+.pj-ctl button,.pj-dbox button{height:46px;border-radius:12px;border:1px solid #D3D9E1;background:#fff;color:#1B2330;font-weight:700;font-size:15px;padding:0 16px;cursor:pointer;box-shadow:var(--bevel,0 1px 2px rgba(0,0,0,.08))}
+.pj-ctl button:hover:not(:disabled){border-color:var(--pa)}
+.pj-ctl button:disabled{opacity:.4;cursor:default}
+.pj-ctl button.on{background:color-mix(in srgb,var(--pa) 14%,#fff);border-color:var(--pa)}
+.pj .pj-go{background:#16212E;border-color:#16212E;color:#fff;min-width:140px}
+.pj-ctl .pj-x{margin-left:4px}
+.pj-sep{width:1px;height:28px;background:#D3D9E1;margin:0 4px}
+.pj-keys{margin-left:auto;font-size:12.5px;color:#6B7480}
+.pj-dlg{position:fixed;inset:0;z-index:2;background:rgba(15,22,32,.45);display:grid;place-items:center;padding:16px}
+.pj-dbox{background:#fff;border-radius:22px;padding:24px 26px;width:min(720px,94vw);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pj-dbox h3{margin:0;font-family:var(--font-display);font-size:22px}
+.pj-dbox p{margin:0;color:#3D4757}
+.pj-in1{height:52px;border-radius:12px;border:2px solid #D3D9E1;padding:0 14px;font:inherit;font-size:20px;outline:none;-webkit-user-select:text;user-select:text}
+.pj-in1:focus{border-color:var(--pa)}
+.pj-drow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pj-drow.end{justify-content:flex-end}
+.pj-drow b{min-width:34px;text-align:center;font-size:22px}
+.pj-dbox .pj-gc.on{background:var(--gc);border-color:var(--gc);color:#fff}
+@media (max-width:900px){.pj-main{grid-template-columns:1fr}.pj-list{flex-direction:row;overflow-x:auto}.pj-list li{flex:none;width:200px}.pj-keys{display:none}.pj-head{flex-direction:column}}
+/* símbolos de trabajo */
+.board-mode .bd-sy{position:absolute;inset:0;border-radius:12cqmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqmin;box-shadow:0 12px 30px rgba(0,0,0,.4);color:#fff;text-align:center;padding:4cqmin}
+.board-mode .bd-syi{font-size:44cqmin;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",system-ui}
+.board-mode .bd-sy b{font-size:12cqmin;font-weight:800;line-height:1.05}
+.board-mode .bd-syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;flex-basis:100%;max-width:520px}
+.board-mode .bd-pop .bd-syms button{display:flex;align-items:center;gap:7px;border:0;border-left:6px solid var(--sc);background:#21342C;color:#EAF0EC;border-radius:10px;min-height:42px;padding:4px 10px;font:600 14px/1.1 system-ui,sans-serif;cursor:pointer;text-align:left}
+.board-mode .bd-pop .bd-syms button:hover{background:#2C443A}
+.board-mode .bd-syms button span{font-size:22px}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.sym-grid button{border:3px solid transparent;border-radius:16px;background:var(--sc);color:#fff;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit}
+.sym-grid button span{font-size:40px;line-height:1}
+.sym-grid button b{font-size:14px}
+.sym-grid button.on{border-color:#16241F;box-shadow:0 0 0 3px #E4A11B}
 /* fichas de Educación Física */
 .board-mode .bd-token{cursor:grab}
 .board-mode .bd-token.sel{outline-offset:3px;border-radius:50%}
@@ -2992,9 +3085,9 @@ function medMatchesProfile(medCode, conds){
 }
 const CODES = {P:'Presente', A:'Falta', R:'Retraso', J:'Justificada'};
 const KEY = 'cuaderno-lomloe:v1';
-const APP_VERSION = '5.5';
-const APP_BUILD = '11/11/2026';
-const APP_NOTES = 'Saberes por criterio: en cada tarea, debajo de los criterios, tocas qué saberes moviliza cada uno (los ya usados con ese criterio en otras tareas de la unidad salen sugeridos). La programación de la unidad tiene un apartado propio «Saberes básicos» con la matriz criterios × saberes, en qué tarea se cruzan y avisos de cobertura; los saberes marcados en una tarea pasan a la programación. Todas las evaluaciones: cada evaluación se pliega con su flecha. La app recuerda en todos tus dispositivos qué apartados, grupos y submenús dejaste plegados o desplegados. Antes: Primera vez: la app pregunta en qué comunidad trabajas (se puede cerrar) y precarga el currículo de Aragón; también desde Legislación. Evaluaciones: en el selector de evaluación de cada área, «Todas las evaluaciones» (unidades y evaluación trimestral de inicial, 1.ª, 2.ª y 3.ª, una detrás de otra) y «Evaluación final» (nota de cada trimestre, su media, la nota final escrita a mano y, si quieres, la nota de cada criterio en cada trimestre). Antes: Importar un área (Legislación o ajustes de la clase): eliges los ciclos y pegas, desde el PDF oficial, competencias, criterios y saberes en su recuadro; la app te enseña lo que reconoce y lo que falta antes de guardar. Las áreas importadas se pueden eliminar (o solo quitar de tus clases conservando sus datos). Inglés: criterios y competencias con la redacción del currículo de Aragón (Anexo II de la Orden ECD/1112/2022); tus tareas, rúbricas y notas no cambian. Legislación (en el menú, junto a Ajustes): eliges tu comunidad y tienes a un clic la página oficial de normativa, la Orden de currículo con sus modificaciones, el PDF del Anexo II de cada área (primero las tuyas) y el resto de anexos. Votaciones con tarjetas (en cada clase, junto a la Pizarra): crea cuestionarios de 2 a 4 respuestas (o pégalos de golpe con «📋 Pegar preguntas»: con la correcta marcada con ✅, en negrita, con «Answer: B» o con una clave al final), imprime una tarjeta por alumno y proyecta las preguntas en el ordenador; con el móvil escaneas las tarjetas que levanta la clase, cada nombre se apaga al leerse, revelas la respuesta y pasas a la siguiente desde el móvil, y al final ves qué ha acertado cada alumno y lo pasas a una tarea evaluable. Menú lateral reorganizado: Agenda (Mi programación de aula, Mi horario), Mis clases, Tareas pendientes y Reuniones; en cada clase, Alumnado (lista, aula, horario, diversidad y tutorías), sus áreas y Herramientas (Pizarra y Votaciones), con líneas que marcan qué va dentro de qué. Pizarra: botón ▁ Minimizar para seguir usando la app con la pizarra abierta. Pendientes: el campo para escribir, más grande y centrado. Antes: Pizarra: varias páginas por pizarra (‹ 1/3 › en la barra), imágenes (desde el menú Añadir, pegándolas con Ctrl+V o arrastrando el archivo), botón 📌 para fijar una imagen, tabla o pósit al fondo y escribir encima, y herramienta ⬚ para rodear lo escrito y moverlo, cambiarle el tamaño, el color o el grosor, duplicarlo o borrarlo. Antes: Pizarra: Aula pasa a ser una pizarra a pantalla completa para el monitor del aula. Se escribe con el lápiz o el dedo (presión del lápiz, subrayador, líneas, flechas, formas y goma), con fondos lisos, pautas de escritura, cuadrícula, pentagrama y pistas de Educación Física con fichas de jugadores. Sobre ella se colocan y mueven pósits, textos, tablas, temporizador, voluntario, grupos (también por nota), ruleta y semáforo. Se guarda sola en el equipo y, con Drive conectado, se sube como archivo editable e imagen a la carpeta «Cuaderno Profesor · pizarras». Antes: Aula: nuevas herramientas Ruleta (alumnado, números o tu lista) y Semáforo de volumen. Pendientes: botón 📌 para sacarlos como pósit flotante encima de las demás ventanas (Chrome y Edge de ordenador). Google Calendar: botón para compartir tu agenda con un compañero. Antes: Menú lateral: Mis clases › clase › área › sección, con Agenda, Pendientes y Reuniones a mano; en tablet se pliega a iconos y en el móvil se abre con ☰. Diversidad pasa a ser de toda la clase, con todas las áreas de cada alumno, y la etiqueta de adaptación de las tablas lleva a su perfil. Si prefieres las pestañas de antes, cámbialo en Ajustes › Apariencia. Antes: Google Calendar: los eventos se envían con el color que tienen en la app y, si quieres, tu agenda muestra los eventos de tus calendarios de Google (excursiones, festivos…). Reuniones: nueva pestaña en la agenda para tomar notas de cada reunión con un editor de texto (títulos, negrita, colores, tipos y tamaños de letra, listas), etiquetas como carpetas, búsqueda y filtro por fecha, y el botón 📌 para convertir una frase en pendiente. Antes: Google Drive: al conectar por primera vez en un dispositivo eliges la cuenta de Google, el dispositivo la recuerda y en Ajustes puedes cambiarla. Antes: Buscador en la cabecera (Ctrl+K) para alumnado, tareas, unidades, sesiones y pendientes. Cursos escolares: «Empezar curso nuevo» archiva el actual y conserva tu programación; los anteriores se consultan desde Mis clases. Google Calendar: copia tu agenda a un calendario propio, con la cuenta que elijas. La copia de seguridad completa incluye ya los pendientes. Antes: Más seguridad para tus datos: se guarda al instante al salir de la app, avisa si el dispositivo no puede guardar, «Deshacer» tras cada borrado y una copia automática diaria. Bloqueo con PIN opcional. Pendientes que se repiten y que se crean desde una sesión o una tutoría. «Repartir puntos» para sumar marcas de un toque. Antes: Estilos visuales: en Ajustes › Apariencia puedes elegir entre Original, Cuaderno, Pizarra, Archivador y Colores. Las marcas con contador se suman o restan con − y + desde la propia casilla. Antes: Ajustes más limpios: la copia de seguridad y el archivo local se pliegan cuando ya sincronizas con Google Drive, y las novedades de la versión se despliegan solo si las quieres leer. Antes: Nueva pestaña «Pendientes» en la agenda: tu lista de cosas por hacer, con prioridad, fecha límite y clase; la agenda avisa de lo que vence hoy o va con retraso. Además: Programación de la unidad: nueve apartados desplegables para planificar la unidad entera, con criterios, saberes básicos y competencias clave del currículo de Aragón, sesiones enlazadas con la agenda, adjuntos, medidas de atención a la diversidad por alumno, diana de autoevaluación docente, vista completa y PDF de dos caras. Además, código de color único por grado en rúbricas y tablas de notas, y tablas, horario y agenda con piezas redondeadas';
+const APP_VERSION = '5.6';
+const APP_BUILD = '03/12/2026';
+const APP_NOTES = 'Proyectar sesión: en la agenda (vista de Día o al planificar la sesión) y en la Pizarra (Añadir › Proyectar sesión de hoy), las partes de la sesión pasan a fases a pantalla completa con su temporizador, barra de progreso y lo que queda de sesión. Desde la proyección: empezar o pausar, fase anterior o siguiente, ±1 minuto, reiniciar la fase y añadir una fase en medio; al cerrar, eliges si los cambios se guardan en la sesión. En cada parte de la sesión (botón ⋯) eliges cómo trabajan (individual, parejas, grupo o toda la clase), hasta tres pasos que se ven en pantalla con su icono y una nota solo para ti. Pizarra: símbolos de trabajo (silencio, voz baja, levantar la mano, parejas, grupos…) en inglés o español, y la ruleta puede quitar a quien sale para que salgan los demás. Antes: Saberes por criterio: en cada tarea, debajo de los criterios, tocas qué saberes moviliza cada uno (los ya usados con ese criterio en otras tareas de la unidad salen sugeridos). La programación de la unidad tiene un apartado propio «Saberes básicos» con la matriz criterios × saberes, en qué tarea se cruzan y avisos de cobertura; los saberes marcados en una tarea pasan a la programación. Todas las evaluaciones: cada evaluación se pliega con su flecha. La app recuerda en todos tus dispositivos qué apartados, grupos y submenús dejaste plegados o desplegados. Antes: Primera vez: la app pregunta en qué comunidad trabajas (se puede cerrar) y precarga el currículo de Aragón; también desde Legislación. Evaluaciones: en el selector de evaluación de cada área, «Todas las evaluaciones» (unidades y evaluación trimestral de inicial, 1.ª, 2.ª y 3.ª, una detrás de otra) y «Evaluación final» (nota de cada trimestre, su media, la nota final escrita a mano y, si quieres, la nota de cada criterio en cada trimestre). Antes: Importar un área (Legislación o ajustes de la clase): eliges los ciclos y pegas, desde el PDF oficial, competencias, criterios y saberes en su recuadro; la app te enseña lo que reconoce y lo que falta antes de guardar. Las áreas importadas se pueden eliminar (o solo quitar de tus clases conservando sus datos). Inglés: criterios y competencias con la redacción del currículo de Aragón (Anexo II de la Orden ECD/1112/2022); tus tareas, rúbricas y notas no cambian. Legislación (en el menú, junto a Ajustes): eliges tu comunidad y tienes a un clic la página oficial de normativa, la Orden de currículo con sus modificaciones, el PDF del Anexo II de cada área (primero las tuyas) y el resto de anexos. Votaciones con tarjetas (en cada clase, junto a la Pizarra): crea cuestionarios de 2 a 4 respuestas (o pégalos de golpe con «📋 Pegar preguntas»: con la correcta marcada con ✅, en negrita, con «Answer: B» o con una clave al final), imprime una tarjeta por alumno y proyecta las preguntas en el ordenador; con el móvil escaneas las tarjetas que levanta la clase, cada nombre se apaga al leerse, revelas la respuesta y pasas a la siguiente desde el móvil, y al final ves qué ha acertado cada alumno y lo pasas a una tarea evaluable. Menú lateral reorganizado: Agenda (Mi programación de aula, Mi horario), Mis clases, Tareas pendientes y Reuniones; en cada clase, Alumnado (lista, aula, horario, diversidad y tutorías), sus áreas y Herramientas (Pizarra y Votaciones), con líneas que marcan qué va dentro de qué. Pizarra: botón ▁ Minimizar para seguir usando la app con la pizarra abierta. Pendientes: el campo para escribir, más grande y centrado. Antes: Pizarra: varias páginas por pizarra (‹ 1/3 › en la barra), imágenes (desde el menú Añadir, pegándolas con Ctrl+V o arrastrando el archivo), botón 📌 para fijar una imagen, tabla o pósit al fondo y escribir encima, y herramienta ⬚ para rodear lo escrito y moverlo, cambiarle el tamaño, el color o el grosor, duplicarlo o borrarlo. Antes: Pizarra: Aula pasa a ser una pizarra a pantalla completa para el monitor del aula. Se escribe con el lápiz o el dedo (presión del lápiz, subrayador, líneas, flechas, formas y goma), con fondos lisos, pautas de escritura, cuadrícula, pentagrama y pistas de Educación Física con fichas de jugadores. Sobre ella se colocan y mueven pósits, textos, tablas, temporizador, voluntario, grupos (también por nota), ruleta y semáforo. Se guarda sola en el equipo y, con Drive conectado, se sube como archivo editable e imagen a la carpeta «Cuaderno Profesor · pizarras». Antes: Aula: nuevas herramientas Ruleta (alumnado, números o tu lista) y Semáforo de volumen. Pendientes: botón 📌 para sacarlos como pósit flotante encima de las demás ventanas (Chrome y Edge de ordenador). Google Calendar: botón para compartir tu agenda con un compañero. Antes: Menú lateral: Mis clases › clase › área › sección, con Agenda, Pendientes y Reuniones a mano; en tablet se pliega a iconos y en el móvil se abre con ☰. Diversidad pasa a ser de toda la clase, con todas las áreas de cada alumno, y la etiqueta de adaptación de las tablas lleva a su perfil. Si prefieres las pestañas de antes, cámbialo en Ajustes › Apariencia. Antes: Google Calendar: los eventos se envían con el color que tienen en la app y, si quieres, tu agenda muestra los eventos de tus calendarios de Google (excursiones, festivos…). Reuniones: nueva pestaña en la agenda para tomar notas de cada reunión con un editor de texto (títulos, negrita, colores, tipos y tamaños de letra, listas), etiquetas como carpetas, búsqueda y filtro por fecha, y el botón 📌 para convertir una frase en pendiente. Antes: Google Drive: al conectar por primera vez en un dispositivo eliges la cuenta de Google, el dispositivo la recuerda y en Ajustes puedes cambiarla. Antes: Buscador en la cabecera (Ctrl+K) para alumnado, tareas, unidades, sesiones y pendientes. Cursos escolares: «Empezar curso nuevo» archiva el actual y conserva tu programación; los anteriores se consultan desde Mis clases. Google Calendar: copia tu agenda a un calendario propio, con la cuenta que elijas. La copia de seguridad completa incluye ya los pendientes. Antes: Más seguridad para tus datos: se guarda al instante al salir de la app, avisa si el dispositivo no puede guardar, «Deshacer» tras cada borrado y una copia automática diaria. Bloqueo con PIN opcional. Pendientes que se repiten y que se crean desde una sesión o una tutoría. «Repartir puntos» para sumar marcas de un toque. Antes: Estilos visuales: en Ajustes › Apariencia puedes elegir entre Original, Cuaderno, Pizarra, Archivador y Colores. Las marcas con contador se suman o restan con − y + desde la propia casilla. Antes: Ajustes más limpios: la copia de seguridad y el archivo local se pliegan cuando ya sincronizas con Google Drive, y las novedades de la versión se despliegan solo si las quieres leer. Antes: Nueva pestaña «Pendientes» en la agenda: tu lista de cosas por hacer, con prioridad, fecha límite y clase; la agenda avisa de lo que vence hoy o va con retraso. Además: Programación de la unidad: nueve apartados desplegables para planificar la unidad entera, con criterios, saberes básicos y competencias clave del currículo de Aragón, sesiones enlazadas con la agenda, adjuntos, medidas de atención a la diversidad por alumno, diana de autoevaluación docente, vista completa y PDF de dos caras. Además, código de color único por grado en rúbricas y tablas de notas, y tablas, horario y agenda con piezas redondeadas';
 
 /* escala cualitativa por defecto (Orden ECD/1112/2022) */
 const DEFAULT_SCALE = [
@@ -6167,7 +6260,7 @@ function planDay(){
           : tt? `<div class="day-course" style="color:${col}">${esc(ttText(tt))}</div><div class="day-empty">De tu horario · sin programar, toca para planificar</div>`
           : '<div class="day-empty">Sin planificar · toca para añadir</div>'}
           </div>
-          ${s? `<div class="day-actions"><button class="btn ghost small" data-act="copySession" data-iso="${iso}" data-slot="${sl.id}">⧉ Copiar sesión</button></div>`:''}
+          ${s? `<div class="day-actions">${sessionParts(s).some(p=>(p.text||'').trim())?`<button class="btn small" data-act="projectSession" data-iso="${iso}" data-slot="${sl.id}">▶ Proyectar</button>`:''}<button class="btn ghost small" data-act="copySession" data-iso="${iso}" data-slot="${sl.id}">⧉ Copiar sesión</button></div>`:''}
           ${evs.map(x=>`<div class="day-task">
             <span class="dtk-dot" style="background:${areaColor(x.task.areaId)}"></span>
             <span class="dtk-name">${esc(x.time)} · ${esc(x.task.name)}<small>${esc(x.course.name)} · evaluable</small></span>
@@ -8238,8 +8331,25 @@ const BD_FS = [16,20,24,30,36,44,54,66,80,100];
 const BD_TEAM = {r:'#E53935', b:'#1E88E5', y:'#FBC02D', g:'#43A047'};
 const BD_HC = [['#1F6B4F','Verde'],['#2D6A9F','Azul'],['#C0392B','Rojo'],['#C88A12','Mostaza'],['#7A4F9A','Morado'],['#37474F','Gris']];
 const BD_BC = [['#FFFFFF','Blanco'],['#FFF8E1','Crema'],['#E8F5E9','Verde claro'],['#E3F2FD','Azul claro'],['transparent','Sin fondo']];
-const BD_DEF = {postit:[320,280], text:[560,130], table:[760,380], timer:[380,330], image:[600,400], pick:[620,280], groups:[980,560], wheel:[480,600], light:[210,520], token:[64,64]};
-const BD_MIN = {image:[60,40], postit:[140,120], text:[120,60], table:[200,110], timer:[200,180], pick:[300,160], groups:[420,260], wheel:[260,320], light:[110,260], token:[64,64]};
+const BD_DEF = {postit:[320,280], text:[560,130], table:[760,380], timer:[380,330], image:[600,400], pick:[620,280], groups:[980,560], wheel:[480,640], light:[210,520], token:[64,64], sym:[300,300]};
+const BD_MIN = {image:[60,40], postit:[140,120], text:[120,60], table:[200,110], timer:[200,180], pick:[300,160], groups:[420,260], wheel:[260,320], light:[110,260], token:[64,64], sym:[140,140]};
+/* símbolos de trabajo: cómo se trabaja ahora (ruido y agrupamiento). Los de agrupamiento los usa también Proyectar sesión */
+const WORK_SYMS = [
+  {k:'silence', g:'voz', ic:'🤫', en:'Silence', es:'Silencio', c:'#C0392B'},
+  {k:'whisper', g:'voz', ic:'💬', en:'Whisper', es:'En voz baja', c:'#D9792B'},
+  {k:'talk', g:'voz', ic:'🗣️', en:'You can talk', es:'Podéis hablar', c:'#1F8A4C'},
+  {k:'hand', g:'voz', ic:'✋', en:'Raise your hand', es:'Levanta la mano', c:'#2D6A9F'},
+  {k:'solo', g:'grupo', ic:'🧍', en:'On your own', es:'Individual', c:'#7A4F9A'},
+  {k:'pairs', g:'grupo', ic:'🧑‍🤝‍🧑', en:'In pairs', es:'En parejas', c:'#2D6A9F'},
+  {k:'group', g:'grupo', ic:'👥', en:'In groups', es:'En grupo', c:'#1F8A4C'},
+  {k:'class', g:'grupo', ic:'🙌', en:'Whole class', es:'Toda la clase', c:'#C88A12'},
+  {k:'listen', g:'hacer', ic:'👂', en:'Listen', es:'Escucha', c:'#3A6E70'},
+  {k:'look', g:'hacer', ic:'👀', en:'Eyes on me', es:'Mirad aquí', c:'#9A3B52'},
+  {k:'read', g:'hacer', ic:'📖', en:'Read', es:'Lee', c:'#2D6A9F'},
+  {k:'write', g:'hacer', ic:'✍️', en:'Write', es:'Escribe', c:'#7A4F9A'},
+  {k:'tidy', g:'hacer', ic:'🧹', en:'Tidy up', es:'Recoged', c:'#5A6B63'}
+];
+const workSym = k=>WORK_SYMS.find(w=>w.k===k) || null;
 const BD_WHEEL = ['#E4A11B','#2D6A9F','#C0392B','#1F6B4F','#7A4F9A','#D9792B','#3A6E70','#9A3B52'];
 const boardRun = {timers:{}, picked:{}, cur:null};
 /* texto sin formato al pegar; si el navegador no lo admite, edición normal */
@@ -8412,6 +8522,8 @@ function bdWheelItems(it, d){
   const a = (c.attendance||{})[today()] || {};
   return c.students.filter(s=>a[s.id]!=='A').map(bdShort);
 }
+/* con «Quitar a quien sale», lo que ya ha salido deja de estar en la ruleta hasta que se vuelve a meter a todos */
+function bdWheelLeft(it, d){ const all = bdWheelItems(it, d); if(!it.elim) return all; const out = (it.out||[]).slice(); return all.filter(l=>{ const k = out.indexOf(l); if(k<0) return true; out.splice(k, 1); return false; }); }
 function bdDrawItem(x, it, d){
   const X = it.x, Y = it.y, W = it.w, H = it.h;
   x.save();
@@ -8443,6 +8555,10 @@ function bdDrawItem(x, it, d){
     const r = Math.min(W*.36, H/7.4);
     [['red','#FF4D3D'],['amber','#FFB300'],['green','#2EDB6B']].forEach(([k,c],i)=>{ x.globalAlpha = it.on===k ? 1 : .2; x.fillStyle = c; x.beginPath(); x.arc(X+W/2, Y+H*(i*2+1)/6, r, 0, 7); x.fill(); });
     x.globalAlpha = 1; }
+  if(it.type==='sym'){ const S = workSym(it.k) || WORK_SYMS[0], m = Math.min(W, H);
+    x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.fillStyle = S.c; bdRR(x, X, Y, W, H, m*.12); x.fill(); x.restore();
+    x.font = Math.round(m*.46)+'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(S.ic, X+W/2, Y+H*.42);
+    bdText(x, it.lang==='es' ? S.es : S.en, X+10, Y+H*.74, W-20, H*.24, Math.round(m*.12), '#FFFFFF', {weight:800, center:true}); }
   if(it.type==='timer'){ card();
     const R0 = boardRun.timers[it.id], left = R0 && R0.left!=null ? R0.left : it.total, m = Math.min(W, H-40);
     const cx = X+W/2, cy = Y+H*.45, rr = m*.4;
@@ -8460,7 +8576,7 @@ function bdDrawItem(x, it, d){
         x.fillStyle = '#21342C'; bdRR(x, gx+5, gy+5, gw-10, gh-10, 14); x.fill();
         bdText(x, 'Grupo '+(i+1), gx+16, gy+12, gw-32, 26, 20, '#E4A11B', {weight:800});
         bdText(x, g.join('\n'), gx+16, gy+40, gw-32, gh-50, 19, '#FFFFFF'); }); } }
-  if(it.type==='wheel'){ card(); const items = bdWheelItems(it, d), n = items.length;
+  if(it.type==='wheel'){ card(); const items = bdWheelLeft(it, d), n = items.length;
     const R = Math.min(W-40, H-120)/2, cx = X+W/2, cy = Y+30+R;
     if(n){ const seg = 360/n;
       items.forEach((lab,i)=>{ const a0 = (i*seg-90+it.rot)*Math.PI/180, a1 = ((i+1)*seg-90+it.rot)*Math.PI/180;
@@ -8691,7 +8807,8 @@ function boardUI(doc){
   };
   const closePop = ()=>{ pop.hidden = true; pop.innerHTML = ''; pop.dataset.for = ''; };
   const popAdd = ()=>`<div class="bd-pt">Contenido</div><button data-badd="postit">🗒 Pósit</button><button data-badd="text">T Texto</button><button data-badd="table">▦ Tabla</button><button data-badd="image">🖼 Imagen…</button>
-    <div class="bd-pt">Clase${cls()?' · '+esc(cls().name):''}</div><button data-badd="timer">⏱ Temporizador</button><button data-badd="pick">🎲 Voluntario</button><button data-badd="groups">👥 Grupos</button><button data-badd="wheel">🎡 Ruleta</button><button data-badd="light">🚦 Semáforo</button>
+    <div class="bd-pt">Clase${cls()?' · '+esc(cls().name):''}</div><button data-badd="timer">⏱ Temporizador</button><button data-badd="pick">🎲 Voluntario</button><button data-badd="groups">👥 Grupos</button><button data-badd="wheel">🎡 Ruleta</button><button data-badd="light">🚦 Semáforo</button><button data-badd="proj">▶ Proyectar sesión de hoy</button>
+    <div class="bd-pt">Símbolos de trabajo</div><div class="bd-syms">${WORK_SYMS.map(w=>`<button data-badd="sym-${w.k}" title="${esc(w.es)}" style="--sc:${w.c}"><span>${w.ic}</span>${esc(w.en)}</button>`).join('')}</div>
     <div class="bd-pt">Educación Física</div><span class="bd-tkn">Jugadores <button data-tkn="-1">−</button><b>${B.tkn}</b><button data-tkn="1">+</button></span>
     <button data-badd="team-r">🔴 Equipo rojo</button><button data-badd="team-b">🔵 Equipo azul</button><button data-badd="ball">⚽ Balón</button><button data-badd="cone">🔺 Cono</button>`;
   const popBg = ()=>`<div class="bd-pt">Color de la pizarra</div>${BD_BASES.map(([c,l])=>`<button class="bd-sw big ${doc.bg.col===c?'on':''}" data-bbg="${c}" style="background:${c}" title="${l}" aria-label="${l}"></button>`).join('')}
@@ -8707,7 +8824,7 @@ function boardUI(doc){
     <p class="bd-ph">Se guarda sola en este equipo mientras trabajas.${gd.connected?' Al cerrarla se sube a Drive (carpeta «Cuaderno Profesor · pizarras»): archivo editable e imagen de cada página.':' Conecta Google Drive en Ajustes para tenerla también en Drive.'}</p>`;
 
   /* ---- elementos ---- */
-  const IC = {image:'🖼', postit:'🗒', text:'T', table:'▦', timer:'⏱', pick:'🎲', groups:'👥', wheel:'🎡', light:'🚦', token:'●'};
+  const IC = {image:'🖼', postit:'🗒', text:'T', table:'▦', timer:'⏱', pick:'🎲', groups:'👥', wheel:'🎡', light:'🚦', token:'●', sym:'🤫'};
   const fmtT = sec=>{ sec = Math.max(0, Math.ceil(sec)); return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); };
   const TR = id=>boardRun.timers[id] || (boardRun.timers[id] = {left:null, run:false, t0:0, at:0, iv:null});
   const pool = it=>{ const c = cls(); if(!c) return []; const a = (c.attendance||{})[today()] || {}; return c.students.filter(s=>!(it.abs!==false && a[s.id]==='A')); };
@@ -8719,6 +8836,8 @@ function boardUI(doc){
     if(it.type==='table' || it.type==='wheel') hb.push(['cfg','⚙','Opciones']);
     if(it.type==='postit' || it.type==='text' || it.type==='table') hb.push(['fs-','A−','Letra más pequeña'],['fs+','A+','Letra más grande']);
     if(it.type==='pick') hb.push(['pk-reset','↺','Empezar de nuevo']);
+    if(it.type==='wheel' && it.elim) hb.push(['wh-reset','↺','Volver a meter a todos']);
+    if(it.type==='sym') hb.push(['sy-prev','‹','Símbolo anterior'],['sy-next','›','Símbolo siguiente'],['sy-pick','⇄','Elegir otro símbolo'],['sy-lang',it.lang==='es'?'ES':'EN','Cambiar idioma del texto']);
     if(it.type==='image') hb.push(['fit','⤢','Ajustar a la pizarra']);
     if(it.type!=='token') hb.push(it.back ? ['back','⬆','Soltar del fondo'] : ['back','📌','Fijar al fondo para escribir encima']);
     const head = `<div class="bd-ih"><span class="bd-grip" title="Arrastra para mover">⠿ ${IC[it.type]||''}</span>${hb.map(([a,l,t])=>`<button data-ib="${a}" title="${t}" aria-label="${t}">${l}</button>`).join('')}<button class="del" data-ib="del" title="Quitar de la pizarra" aria-label="Quitar">✕</button></div>`;
@@ -8743,14 +8862,16 @@ function boardUI(doc){
       body = `<div class="bd-gr"><div class="bd-grc"><button data-ib="g-mode">${it.byCount?'Nº de grupos':'Por grupo'}</button><button data-ib="g-m">−</button><b>${it.size}</b><button data-ib="g-p">+</button>
           <label><input type="checkbox" data-ib="g-bal" ${it.bal?'checked':''}> Equilibrar por nota</label><button class="bd-go" data-ib="g-make" ${cls()?'':'disabled'}>🔀 Hacer grupos</button></div>
         <div class="bd-grl">${G && G.length ? G.map((g,i)=>`<div class="bd-gc"><b>Grupo ${i+1}</b>${g.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`).join('') : `<p class="bd-hint">${cls()?pool({abs:true}).length+' alumnos. Elige cuántos y pulsa «Hacer grupos».':'Esta pizarra no está unida a una clase.'}</p>`}</div></div>`; }
-    if(it.type==='wheel'){ const items = bdWheelItems(it, doc), n = items.length, R = 150, seg = n ? 360/n : 360;
+    if(it.type==='wheel'){ const items = bdWheelLeft(it, doc), n = items.length, all = it.elim ? bdWheelItems(it, doc).length : n, R = 150, seg = n ? 360/n : 360;
       const pt = a=>{ const r = (a-90)*Math.PI/180; return [160+R*Math.cos(r), 160+R*Math.sin(r)]; };
       const sl = items.map((lab,i)=>{ const a0 = i*seg, a1 = (i+1)*seg, p0 = pt(a0), p1 = pt(a1), mid = (a0+a1)/2, fs = n>30?9:n>16?12:15;
         return (n===1 ? `<circle cx="160" cy="160" r="${R}" fill="${BD_WHEEL[0]}"/>` : `<path d="M160,160 L${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${R},${R} 0 ${seg>180?1:0} 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)} Z" fill="${BD_WHEEL[i%BD_WHEEL.length]}" stroke="#13221C" stroke-width="1.5"/>`)
           + `<text x="${160+R*.6}" y="160" transform="rotate(${mid-90} 160 160)" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="#fff">${esc(String(lab).slice(0, n>24?8:14))}</text>`; }).join('');
       body = `<div class="bd-wh"><svg viewBox="0 -12 320 332"><g class="bd-whr" style="transform-origin:160px 160px;transform:rotate(${it.rot}deg)">${sl}</g><circle cx="160" cy="160" r="20" fill="#13221C" stroke="#EAF0EC" stroke-width="3"/><polygon points="146,-10 174,-10 160,14" fill="#EAF0EC"/></svg>
-        <div class="bd-whb"><button class="bd-go" data-ib="spin" ${n<2?'disabled':''}>🎡 Girar</button><span class="bd-whres">${it.last?esc(it.last):(n<2?'Añade opciones con ⚙':'')}</span></div></div>`; }
+        <div class="bd-whb">${it.elim && !n && all ? `<button class="bd-go" data-ib="wh-reset">↺ Meter a todos otra vez</button>` : `<button class="bd-go" data-ib="spin" ${n<(it.elim?1:2)?'disabled':''}>🎡 Girar</button>`}<span class="bd-whres">${it.last?esc(it.last):(all<2?'Añade opciones con ⚙':'')}</span></div>
+        <div class="bd-whe"><label><input type="checkbox" data-ib="wh-elim" ${it.elim?'checked':''}> Quitar a quien sale</label>${it.elim?`<span>Quedan ${n}/${all}</span>${n<all?'<button data-ib="wh-reset" title="Volver a meter a todos">↺</button>':''}`:''}</div></div>`; }
     if(it.type==='light'){ body = `<div class="bd-lgt">${[['red','Silencio'],['amber','Voz baja'],['green','Podéis hablar']].map(([k,l])=>`<button class="bd-lamp ${k} ${it.on===k?'on':''}" data-ib="lt-${k}" title="${l}" aria-label="${l}" aria-pressed="${it.on===k}"></button>`).join('')}</div>`; }
+    if(it.type==='sym'){ const S = workSym(it.k) || WORK_SYMS[0]; body = `<div class="bd-sy" style="background:${S.c}"><span class="bd-syi">${S.ic}</span><b>${esc(it.lang==='es' ? S.es : S.en)}</b></div>`; }
     if(it.type==='token') body = it.team==='ball' ? `<div class="bd-tkv ball">⚽</div>` : it.team==='cone' ? `<div class="bd-tkv cone"></div>` : `<div class="bd-tkv" style="background:${BD_TEAM[it.team]||'#E53935'};color:${it.team==='y'?'#222':'#fff'}">${it.num||''}</div>`;
     const card = ['timer','pick','groups','wheel'].includes(it.type);
     return `<div class="bd-it bd-${it.type}${card?' bd-card':''}${it.back?' bd-pinned':''}${B.sel===it.id?' sel':''}" data-iid="${it.id}" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;${it.type==='postit'?'background:'+it.col+';':''}">${head}${body}${it.type!=='token'?'<span class="bd-rs" data-rs title="Cambiar el tamaño"></span>':''}</div>`;
@@ -8789,7 +8910,7 @@ function boardUI(doc){
     if(type==='timer') it.total = 300;
     if(type==='pick') Object.assign(it, {abs:true, last:''});
     if(type==='groups') Object.assign(it, {size:4, byCount:false, bal:false, list:null});
-    if(type==='wheel') Object.assign(it, {mode:'class', n:10, custom:'', rot:0, last:''});
+    if(type==='wheel') Object.assign(it, {mode:'class', n:10, custom:'', rot:0, last:'', elim:false, out:[]});
     if(type==='light') it.on = '';
     doc.items.push(it); return it;
   };
@@ -8801,6 +8922,7 @@ function boardUI(doc){
     else if(a==='ball') { const it = addItem('token', {team:'ball'}); it.x = BW/2-32; it.y = BH/2-32; B.sel = it.id; }
     else if(a==='cone') { const it = addItem('token', {team:'cone'}); B.sel = it.id; }
     else if(a==='image') return;
+    else if(a.indexOf('sym-')===0){ const it = addItem('sym', {k:a.slice(4), lang:'en'}); B.sel = it.id; }
     else { const it = addItem(a); B.sel = it.id; if(a==='postit' || a==='text' || a==='table') B.focusNew = it.id; }
     renderItems(); changed();
     if(B.focusNew){ const el = itemsEl.querySelector(`.bd-it[data-iid="${B.focusNew}"] [data-ed]`); B.focusNew = null; if(el) setTimeout(()=>el.focus(), 30); }
@@ -8855,22 +8977,27 @@ function boardUI(doc){
     push(); it.list = G.map(g=>shuffle(g)); renderItem(it); changed();
   };
   const spin = it=>{
-    const items = bdWheelItems(it, doc), n = items.length; if(n<2) return;
+    const items = bdWheelLeft(it, doc), n = items.length; if(n<(it.elim?1:2)) return;
     const k = Math.floor(Math.random()*n), seg = 360/n;
+    const land = ()=>{ it.last = items[k]; if(it.elim){ if(!Array.isArray(it.out)) it.out = []; it.out.push(items[k]); } };
+    if(n===1){ push(); land(); it.rot = 0; renderItem(it); const e1 = elOf(it); if(e1){ const r1 = e1.querySelector('.bd-whres'); if(r1) r1.classList.add('pop'); } changed(); return; }
     const target = 360 - (k*seg + seg/2) + (Math.random()-.5)*seg*.6;
     it.rot = it.rot - (it.rot % 360) + 360*6 + target;
     const el = elOf(it), g = el && el.querySelector('.bd-whr'), res = el && el.querySelector('.bd-whres');
     if(res){ res.textContent = '…'; res.classList.remove('pop'); }
     if(el) el.querySelectorAll('[data-ib="spin"]').forEach(b=>b.disabled = true);
     if(g){ g.style.transition = 'transform 4.2s cubic-bezier(.12,.7,.15,1)'; requestAnimationFrame(()=>{ g.style.transform = 'rotate('+it.rot+'deg)'; }); }
-    setTimeout(()=>{ it.last = items[k]; if(boardRun.cur===B){ renderItem(it); const e2 = elOf(it); if(e2){ const r2 = e2.querySelector('.bd-whres'); if(r2) r2.classList.add('pop'); } changed(); } }, 4300);
+    setTimeout(()=>{ land(); if(boardRun.cur===B){ renderItem(it); const e2 = elOf(it); if(e2){ const r2 = e2.querySelector('.bd-whres'); if(r2) r2.classList.add('pop'); } changed(); } }, 4300);
   };
   const wheelCfg = it=>{
     const w = openModal(`<h3>Ruleta</h3>
       ${field('Qué sale en la ruleta','mode',{type:'select', value:it.mode, options:[{value:'class',label:'Alumnado de la clase (sin quien falta hoy)'},{value:'nums',label:'Números'},{value:'custom',label:'Mi lista'}]})}
       <div data-wm="nums">${field('Del 1 al','n',{type:'number', value:it.n})}</div>
-      <div data-wm="custom">${field('Opciones (una por línea)','custom',{type:'textarea', value:it.custom, rows:6})}</div>`, v=>{
-        push(); it.mode = v.mode; it.n = Math.max(2, Math.min(60, Number(v.n)||10)); it.custom = v.custom; it.last = ''; renderItem(it); changed(); }, 'Guardar');
+      <div data-wm="custom">${field('Opciones (una por línea)','custom',{type:'textarea', value:it.custom, rows:6})}</div>
+      <label class="check-opt"><input type="checkbox" name="elim" ${it.elim?'checked':''}> Quitar a quien sale, para que salgan los demás</label>`, v=>{
+        push(); const keep = it.mode===v.mode && (v.mode!=='nums' || it.n===Math.max(2, Math.min(60, Number(v.n)||10)));
+        it.mode = v.mode; it.n = Math.max(2, Math.min(60, Number(v.n)||10)); it.custom = v.custom; it.last = ''; it.elim = !!v.elim; if(!keep || !it.elim) it.out = [];
+        renderItem(it); changed(); }, 'Guardar');
     const sync = ()=>{ const m = w.querySelector('[name="mode"]').value; w.querySelectorAll('[data-wm]').forEach(d=>d.style.display = d.dataset.wm===m ? '' : 'none'); };
     w.querySelector('[name="mode"]').addEventListener('change', sync); sync();
   };
@@ -9107,6 +9234,12 @@ function boardUI(doc){
     if(a==='g-p'){ it.size = Math.min(Math.max(2, pool({abs:true}).length), it.size + 1); renderItem(it); changed(); return; }
     if(a==='g-make') return makeGroups(it);
     if(a==='spin') return spin(it);
+    if(a==='wh-reset'){ push(); it.out = []; it.last = ''; renderItem(it); changed(); return; }
+    if(a==='sy-prev' || a==='sy-next'){ push(); const i = Math.max(0, WORK_SYMS.findIndex(w=>w.k===it.k)), n = WORK_SYMS.length; it.k = WORK_SYMS[(i + (a==='sy-next' ? 1 : n-1)) % n].k; renderItem(it); changed(); return; }
+    if(a==='sy-lang'){ push(); it.lang = it.lang==='es' ? 'en' : 'es'; renderItem(it); changed(); return; }
+    if(a==='sy-pick'){ const w = openModal(`<h3>Símbolo de trabajo</h3><div class="sym-grid">${WORK_SYMS.map(S=>`<button class="${S.k===it.k?'on':''}" data-sym="${S.k}" style="--sc:${S.c}"><span>${S.ic}</span><b>${esc(it.lang==='es' ? S.es : S.en)}</b></button>`).join('')}</div>`, null);
+      w.addEventListener('click', e=>{ const sb = e.target.closest('[data-sym]'); if(!sb) return; push(); it.k = sb.dataset.sym; w.remove(); renderItem(it); changed(); });
+      return; }
     if(a.indexOf('lt-')===0){ it.on = it.on===a.slice(3) ? '' : a.slice(3); renderItem(it); changed(); return; }
   });
   stage.addEventListener('change', e=>{
@@ -9114,6 +9247,7 @@ function boardUI(doc){
     const it = findIt(b.closest('.bd-it')); if(!it) return;
     if(b.dataset.ib==='g-bal') it.bal = b.checked;
     if(b.dataset.ib==='pk-abs') it.abs = b.checked;
+    if(b.dataset.ib==='wh-elim'){ push(); it.elim = b.checked; it.out = []; it.last = ''; }
     renderItem(it); changed();
   });
   let edPre = null, edDone = false;
@@ -9165,7 +9299,7 @@ function boardUI(doc){
       return; }
     const sh = t.closest('[data-bshape]'); if(sh){ B.shape = sh.dataset.bshape; B.tool = B.shape; closePop(); drawBar(); return; }
     const ad = t.closest('[data-badd]');
-    if(ad){ closePop(); if(ad.dataset.badd==='image'){ const fi = $('.bd-imgf'); fi.value = ''; fi.click(); return; } addFromMenu(ad.dataset.badd); return; }
+    if(ad){ closePop(); if(ad.dataset.badd==='proj'){ projectNow(doc.cid); return; } if(ad.dataset.badd==='image'){ const fi = $('.bd-imgf'); fi.value = ''; fi.click(); return; } addFromMenu(ad.dataset.badd); return; }
     const tk = t.closest('[data-tkn]'); if(tk){ B.tkn = Math.max(1, Math.min(11, B.tkn + Number(tk.dataset.tkn))); const bb = pop.querySelector('.bd-tkn b'); if(bb) bb.textContent = B.tkn; return; }
     const bg = t.closest('[data-bbg]'); if(bg){ setBg(bg.dataset.bbg, null); openPop(popBg(), bar.querySelector('[data-bb="bgm"]')); return; }
     const bp = t.closest('[data-bpat]'); if(bp){ setBg(bp.dataset.bpc || null, bp.dataset.bpat); openPop(popBg(), bar.querySelector('[data-bb="bgm"]')); return; }
@@ -11943,12 +12077,19 @@ function importCritModal(){
    s.parts = [{text, min}].  Compatibilidad: sesiones antiguas con s.notes
    (texto o HTML) se convierten en partes por líneas. */
 function sessionParts(s){
-  if(Array.isArray(s.parts)) return s.parts.map(p=>({text:p.text||'', min:Number(p.min)||0}));
+  if(Array.isArray(s.parts)) return s.parts.map(p=>{ const o = {text:p.text||'', min:Number(p.min)||0};
+    if(p.grp) o.grp = p.grp; if(Array.isArray(p.steps) && p.steps.some(Boolean)) o.steps = p.steps.slice(0, 4); if(p.note) o.note = p.note; return o; });
   if(s.notes){
     const txt = String(s.notes).replace(/<li[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
     return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>({text:l, min:0}));
   }
   return [];
+}
+/* partes limpias para guardar: texto y minutos, y para proyectar agrupamiento, pasos y nota */
+function cleanParts(parts){
+  return parts.map(p=>{ const o = {text:(p.text||'').trim(), min:p.min||0};
+    if(p.grp) o.grp = p.grp; const st = (p.steps||[]).map(x=>String(x||'').trim()).filter(Boolean); if(st.length) o.steps = st.slice(0, 4);
+    if((p.note||'').trim()) o.note = p.note.trim(); return o; }).filter(p=>p.text);
 }
 function slotMinutes(sl){
   const p = t=>{ const x=(t||'').split(':'); return Number(x[0])*60+Number(x[1]||0); };
@@ -12087,8 +12228,189 @@ function sessionDevHtml(s){
   const parts = sessionParts(s).filter(p=>(p.text||'').trim());
   if(!parts.length) return '';
   const total = parts.reduce((n,p)=>n+(Number(p.min)||0),0);
-  return `<ol class="dev-list">${parts.map(p=>`<li>${esc(p.text)}${p.min?`<span class="dev-min">${p.min}'</span>`:''}</li>`).join('')}</ol>`
+  return `<ol class="dev-list">${parts.map(p=>{ const g = p.grp && workSym(p.grp); return `<li>${g?`<span class="dev-grp" title="${esc(g.es)}">${g.ic}</span>`:''}${esc(p.text)}${p.min?`<span class="dev-min">${p.min}'</span>`:''}</li>`; }).join('')}</ol>`
     + (total? `<div class="dev-total">Total estimado: ${total} min</div>`:'');
+}
+
+/* ---------- Proyectar sesión ----------
+   Las partes de la sesión pasan a ser fases a pantalla completa: temporizador de cada fase, barra de progreso,
+   lo que queda de sesión, cómo se trabaja (individual, parejas…) y hasta cuatro pasos con icono.
+   El profe, desde la propia proyección: empezar/pausar, fase anterior/siguiente, ±1 minuto, reiniciar la fase
+   y añadir una fase después de la actual. Al cerrar, si ha cambiado algo, pregunta si se guarda en la sesión.
+   El estado de cada proyección se conserva mientras la app siga abierta (se retoma al volver a abrirla). */
+const projRun = {};
+const PJ_ICONS = [[/^(read|lee)/i,'📖'],[/^(write|escrib)/i,'✍️'],[/^(underline|mark|highlight|subraya|marca)/i,'🖍️'],[/^(circle|rodea)/i,'⭕'],
+  [/^(listen|escucha)/i,'👂'],[/^(talk|discuss|share|tell|speak|say|habla|comenta|comparte|di\b)/i,'💬'],[/^(draw|colou?r|paint|dibuja|colorea|pinta)/i,'🎨'],
+  [/^(check|correct|mark it|corrige|revisa|comprueba)/i,'✅'],[/^(watch|look|mira|observa)/i,'👀'],[/^(think|piensa)/i,'💭'],[/^(teach|explain|explica|enseña)/i,'🧑‍🏫'],
+  [/^(sing|canta)/i,'🎵'],[/^(play|juega)/i,'🎲'],[/^(ask|pregunta)/i,'❓'],[/^(answer|respond|responde|contesta)/i,'🙋'],[/^(match|join|connect|une|relaciona)/i,'🔗'],
+  [/^(cut|recorta)/i,'✂️'],[/^(stick|glue|pega)/i,'🧩'],[/^(move|stand|walk|go to|levánt|muév|camina|ve a)/i,'🏃'],[/^(choose|pick|elige)/i,'👆'],
+  [/^(find|search|look for|busca|encuentra)/i,'🔍'],[/^(present|presenta|expón)/i,'🎤'],[/^(tidy|clean|recoge|ordena)/i,'🧹'],[/^(take notes|notes?|apunta|anota)/i,'📝'],
+  [/^(compare|compara)/i,'⚖️'],[/^(count|cuenta)/i,'🔢'],[/^(complete|fill|completa|rellena)/i,'🧾'],[/^(vote|vota)/i,'🗳️'],[/^(help|ayuda)/i,'🤝'],[/^(finish|termina|acaba)/i,'🏁']];
+function pjStep(t){
+  t = String(t||'').trim();
+  const m = /^(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u.exec(t);
+  let ic = '', rest = t;
+  if(m){ ic = m[1]; rest = t.slice(m[0].length); }
+  else { const f = PJ_ICONS.find(([re])=>re.test(t)); ic = f ? f[1] : '👉'; }
+  const sp = rest.indexOf(' ');
+  return {ic, big: sp>0 ? rest.slice(0, sp) : rest, small: sp>0 ? rest.slice(sp+1) : ''};
+}
+function projectNow(cid){
+  /* desde la pizarra: la sesión de esa clase que está en marcha ahora; si no, la siguiente de hoy; si no, la primera de hoy */
+  const iso = today(), now = new Date(), hm = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const L = state.schedule.filter(sl=>sl.kind!=='break').map(sl=>({sl, s:state.sessions[skey(iso, sl.id)]}))
+    .filter(x=>x.s && (!cid || x.s.courseId===cid) && sessionParts(x.s).some(p=>(p.text||'').trim()));
+  const hit = L.find(x=>x.sl.from<=hm && hm<x.sl.to) || L.find(x=>x.sl.from>hm) || L[0];
+  if(!hit){ alertBox('Hoy no hay ninguna sesión '+(cid?'de '+courseName(cid)+' ':'')+'con partes escritas. Escríbelas en la agenda (Planificar sesión › Desarrollo de la sesión) y aquí aparecerá el botón ▶ Proyectar.'); return; }
+  projectSession(iso, hit.sl.id);
+}
+function projectSession(iso, slotId){
+  const sk = skey(iso, slotId), ses = state.sessions[sk];
+  if(!ses) return;
+  const fresh = ()=>({phases:sessionParts(ses).filter(p=>(p.text||'').trim()).map(p=>Object.assign({}, p, {steps:(p.steps||[]).slice()})), i:0, el:0, run:false, t0:0, over:false, changed:false, fin:false});
+  let R = projRun[sk];
+  const sig = JSON.stringify(sessionParts(ses));
+  if(!R || R.fin || (!R.changed && R.sig!==sig)) R = projRun[sk] = Object.assign(fresh(), {sig});
+  if(!R.phases.length) return;
+  const pref = state.projPrefs || (state.projPrefs = {sound:true, auto:false, lang:'en'});
+  const col = sessionColor(ses) || '#5B3FD1';
+  const T = ()=>pref.lang==='es' ? {left:'Queda', up:'¡Tiempo!', done:'¡Sesión terminada!', min:'min'} : {left:'Session left', up:"Time's up!", done:'Session finished!', min:'min'};
+  const fmt = sec=>{ const neg = sec<0; sec = Math.abs(Math.round(sec)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s2 = sec%60;
+    return (neg?'+':'')+(h ? h+':'+String(m).padStart(2,'0') : String(m).padStart(2,'0'))+':'+String(s2).padStart(2,'0'); };
+  const elNow = ()=>R.el + (R.run ? (Date.now()-R.t0)/1000 : 0);
+  const dur = i=>(Number(R.phases[i].min)||0)*60;
+  const sesLeft = ()=>{ let t = 0; for(let k=R.i+1;k<R.phases.length;k++) t += dur(k); return t + Math.max(0, dur(R.i) - elNow()); };
+  const beep = (n)=>{ if(!pref.sound) return; try{ const ac = new (window.AudioContext||window.webkitAudioContext)();
+    Array.from({length:n||3}, (_,k)=>k*.32).forEach(d=>{ const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(.0001, ac.currentTime+d); g.gain.exponentialRampToValueAtTime(.3, ac.currentTime+d+.02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime+d+.26);
+      o.start(ac.currentTime+d); o.stop(ac.currentTime+d+.3); }); }catch(e){} };
+
+  const root = document.createElement('div'); root.className = 'pj'; root.style.setProperty('--pa', col);
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Proyectar sesión');
+  const c = ses.courseId ? state.courses.find(x=>x.id===ses.courseId) : null;
+  const sub = [c ? c.name : '', ses.areaId ? (areaDef(ses.areaId).short||areaDef(ses.areaId).name) : ''].filter(Boolean).join(' · ');
+
+  const draw = ()=>{
+    const P = R.phases[R.i], g = P.grp && workSym(P.grp), d = dur(R.i), steps = (P.steps||[]).map(x=>String(x||'').trim()).filter(Boolean);
+    const tot = R.phases.reduce((n,p,k)=>n+Math.max(1, dur(k)/60), 0);
+    root.innerHTML = `<div class="pj-in">
+      <div class="pj-top"><div class="pj-ttl"><h1>${esc(ses.title||'Sesión')}</h1>${sub?`<span>${esc(sub)}</span>`:''}</div>
+        <div class="pj-sl">${T().left} <b data-pj="sl">${fmt(sesLeft())}</b></div></div>
+      <div class="pj-bar">${R.phases.map((p,k)=>`<i class="${k<R.i?'done':k===R.i?'cur':''}" style="flex-grow:${Math.max(1, dur(k)/60)/tot*100}">${k===R.i?'<u data-pj="segf"></u>':''}</i>`).join('')}</div>
+      <div class="pj-main">
+        <ol class="pj-list">${R.phases.map((p,k)=>{ const gk = p.grp && workSym(p.grp);
+          return `<li><button class="${k<R.i?'done':k===R.i?'cur':''}" data-pjgo="${k}" style="${gk?'--gc:'+gk.c:''}"><span class="pj-n">${k<R.i?'✓':k+1}</span><span class="pj-lt">${esc(p.text)}</span>${gk?`<span class="pj-lg" title="${esc(gk.es)}">${gk.ic}</span>`:''}<span class="pj-lm">${p.min?p.min+' '+T().min:'—'}</span></button></li>`; }).join('')}</ol>
+        <section class="pj-card ${R.over?'over':''}">
+          <div class="pj-head"><div>${g?`<span class="pj-grp" style="--gc:${g.c}">${g.ic} ${esc(pref.lang==='es'?g.es:g.en)}</span>`:''}
+            <h2>${R.i+1}. ${esc(P.text)}</h2></div>
+            <div class="pj-clock" data-pj="clock">${d ? fmt(d - elNow()) : fmt(elNow())}</div></div>
+          <div class="pj-prog"><u data-pj="prog"></u></div>
+          ${R.fin ? `<div class="pj-fin">🎉 ${T().done}</div>` : steps.length ? `<div class="pj-steps n${steps.length}">${steps.map(t=>{ const S = pjStep(t); return `<div class="pj-step"><span class="pj-si">${S.ic}</span><b>${esc(S.big)}</b>${S.small?`<span>${esc(S.small)}</span>`:''}</div>`; }).join('')}</div>` : ''}
+          <div class="pj-up" data-pj="up">${T().up}</div>
+          ${R.notes ? `<div class="pj-notes"><b>📝 Nota</b> ${P.note ? esc(P.note) : '<i>Esta fase no tiene nota.</i>'}</div>` : ''}
+        </section>
+      </div>
+      <div class="pj-ctl">
+        <button class="pj-go" data-pj-a="go">${R.run ? '⏸ Pausa' : (elNow()>0 ? '▶ Seguir' : '▶ Empezar')}</button>
+        <button data-pj-a="prev" ${R.i?'':'disabled'} title="Fase anterior (←)">◀ Anterior</button>
+        <button data-pj-a="next" title="Fase siguiente (→)">${R.i<R.phases.length-1?'Siguiente ▶':'Terminar ■'}</button>
+        <span class="pj-sep"></span>
+        <button data-pj-a="minus" title="Un minuto menos a esta fase (−)">−1 min</button>
+        <button data-pj-a="plus" title="Un minuto más a esta fase (+)">+1 min</button>
+        <button data-pj-a="reset" title="Volver a empezar esta fase">↺ Fase</button>
+        <button data-pj-a="ins" title="Añadir una fase después de esta">＋ Fase</button>
+        <span class="pj-sep"></span>
+        <button class="${pref.sound?'on':''}" data-pj-a="sound" title="Pitido al acabar cada fase">${pref.sound?'🔔':'🔕'} Sonido</button>
+        <button class="${pref.auto?'on':''}" data-pj-a="auto" title="Al acabar el tiempo, pasar sola a la siguiente fase">⏭ Auto</button>
+        <button class="${R.notes?'on':''}" data-pj-a="notes" title="Ver tu nota de esta fase (N)">📝 Notas</button>
+        <button data-pj-a="lang" title="Idioma de lo que ve la clase">${pref.lang==='es'?'ES':'EN'}</button>
+        <button data-pj-a="full" title="Pantalla completa">⛶</button>
+        <button class="pj-x" data-pj-a="close" title="Cerrar (Esc)">✕ Cerrar</button>
+        <span class="pj-keys">Espacio = empezar/pausa · ← → = fase · + − = minutos</span>
+      </div></div>`;
+    tick(true);
+  };
+  const tick = (silent)=>{
+    if(!root.isConnected && !silent) return;
+    const d = dur(R.i), e = elNow();
+    if(R.run && d && e>=d && !R.over){
+      R.over = true; beep(3);
+      if(pref.auto && R.i<R.phases.length-1){ go(R.i+1, true); return; }
+      root.querySelector('.pj-card') && root.querySelector('.pj-card').classList.add('over');
+    }
+    const q = s=>root.querySelector('[data-pj="'+s+'"]');
+    const ck = q('clock'); if(ck) ck.textContent = d ? fmt(d - e) : fmt(e);
+    const pr = q('prog'); if(pr) pr.style.width = (d ? Math.min(100, e/d*100) : 0)+'%';
+    const sf = q('segf'); if(sf) sf.style.width = (d ? Math.min(100, e/d*100) : 0)+'%';
+    const sl = q('sl'); if(sl) sl.textContent = fmt(sesLeft());
+  };
+  const iv = setInterval(()=>tick(), 250);
+  const pause = ()=>{ if(R.run){ R.el = elNow(); R.run = false; } };
+  const play = ()=>{ if(!R.run){ R.t0 = Date.now(); R.run = true; R.fin = false; } };
+  const go = (k, keepRun)=>{ const was = R.run || keepRun; pause(); R.i = Math.max(0, Math.min(R.phases.length-1, k)); R.el = 0; R.over = false; R.fin = false; if(was) play(); draw(); };
+  const act = a=>{
+    if(a==='go'){ if(R.run) pause(); else play(); draw(); }
+    if(a==='prev') go(R.i-1);
+    if(a==='next'){ if(R.i<R.phases.length-1) go(R.i+1); else { pause(); R.fin = true; draw(); } }
+    if(a==='plus' || a==='minus'){ const P = R.phases[R.i], cur = Number(P.min)||0;
+      const m = a==='plus' ? Math.min(180, cur+1) : (cur ? Math.max(1, cur-1) : 0);
+      if(m!==cur){ P.min = m; R.changed = true; R.over = dur(R.i)>0 && elNow()>=dur(R.i); } draw(); }
+    if(a==='reset'){ pause(); R.el = 0; R.over = false; R.fin = false; draw(); }
+    if(a==='ins') return insForm();
+    if(a==='sound'){ pref.sound = !pref.sound; save(); draw(); }
+    if(a==='auto'){ pref.auto = !pref.auto; save(); draw(); }
+    if(a==='lang'){ pref.lang = pref.lang==='es' ? 'en' : 'es'; save(); draw(); }
+    if(a==='notes'){ R.notes = !R.notes; draw(); }
+    if(a==='full'){ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} }
+    if(a==='close') return askClose();
+  };
+  const dlg = html=>{ const d = document.createElement('div'); d.className = 'pj-dlg'; d.innerHTML = `<div class="pj-dbox">${html}</div>`; root.appendChild(d); return d; };
+  const insForm = ()=>{
+    const d = dlg(`<h3>Añadir una fase después de «${esc(R.phases[R.i].text)}»</h3>
+      <input class="pj-in1" data-f="t" placeholder="p. ej. Quick quiz" maxlength="80">
+      <div class="pj-drow"><span>Minutos</span><button data-f="m-">−</button><b data-f="m">5</b><button data-f="m+">+</button></div>
+      <div class="pj-drow">${WORK_SYMS.filter(w=>w.g==='grupo').map(w=>`<button class="pj-gc" data-f="g" data-k="${w.k}" style="--gc:${w.c}">${w.ic} ${esc(w.es)}</button>`).join('')}</div>
+      <div class="pj-drow end"><button data-f="no">Cancelar</button><button class="pj-go" data-f="ok">Añadir</button></div>`);
+    let m = 5, gk = '';
+    const inp = d.querySelector('[data-f="t"]'); setTimeout(()=>inp.focus(), 30);
+    const ok = ()=>{ const t = inp.value.trim(); if(!t){ inp.focus(); return; }
+      R.phases.splice(R.i+1, 0, {text:t, min:m, grp:gk, steps:[]}); R.changed = true; d.remove(); draw(); };
+    d.addEventListener('click', e=>{ const b = e.target.closest('[data-f]'); if(!b){ if(e.target===d) d.remove(); return; }
+      const f = b.dataset.f;
+      if(f==='m-' || f==='m+'){ m = Math.max(1, Math.min(90, m + (f==='m+' ? 1 : -1))); d.querySelector('[data-f="m"]').textContent = m; }
+      if(f==='g'){ gk = gk===b.dataset.k ? '' : b.dataset.k; d.querySelectorAll('[data-f="g"]').forEach(x=>x.classList.toggle('on', x.dataset.k===gk)); }
+      if(f==='no') d.remove();
+      if(f==='ok') ok(); });
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); ok(); } e.stopPropagation(); });
+  };
+  const close = ()=>{ clearInterval(iv); pause(); document.removeEventListener('keydown', key, true); root.remove();
+    if(document.fullscreenElement && !document.querySelector('.board-mode:not(.bd-min)')) document.exitFullscreen().catch(()=>{}); };
+  const askClose = ()=>{
+    if(root.querySelector('.pj-dlg')) return;
+    if(!R.changed) return close();
+    const d = dlg(`<h3>Has cambiado la sesión durante la clase</h3><p>Fases añadidas o minutos cambiados. ¿Lo guardo así en la sesión de la agenda?</p>
+      <div class="pj-drow end"><button data-f="back">Seguir proyectando</button><button data-f="no">No, dejarla como estaba</button><button class="pj-go" data-f="yes">Guardar en la sesión</button></div>`);
+    d.addEventListener('click', e=>{ const b = e.target.closest('[data-f]'); if(!b) return;
+      if(b.dataset.f==='back') return d.remove();
+      if(b.dataset.f==='yes'){ const s2 = state.sessions[sk]; if(s2){ s2.parts = cleanParts(R.phases); R.changed = false; R.sig = JSON.stringify(sessionParts(s2)); save(); } }
+      if(b.dataset.f==='no') delete projRun[sk];
+      close(); render(); });
+  };
+  root.addEventListener('click', e=>{
+    const g = e.target.closest('[data-pjgo]'); if(g){ go(+g.dataset.pjgo); return; }
+    const b = e.target.closest('[data-pj-a]'); if(b && !b.disabled) act(b.dataset.pjA);
+  });
+  const key = e=>{
+    if(!root.isConnected) return;
+    if(root.querySelector('.pj-dlg')){ if(e.key==='Escape'){ e.preventDefault(); root.querySelector('.pj-dlg').remove(); } return; }
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const m = {' ':'go', ArrowRight:'next', ArrowLeft:'prev', '+':'plus', '=':'plus', '-':'minus', n:'notes', N:'notes', Escape:'close'}[e.key];
+    if(m){ e.preventDefault(); e.stopPropagation(); act(m); }
+  };
+  document.addEventListener('keydown', key, true);
+  document.body.appendChild(root);
+  draw();
+  if(!document.fullscreenElement){ try{ document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
 }
 
 function sessionModal(iso, slotId){
@@ -12125,7 +12447,7 @@ function sessionModal(iso, slotId){
       </div>
       <div class="col-b">
         <div class="row" style="margin-bottom:6px"><span class="field-lbl">Desarrollo de la sesión</span>
-          <div class="spacer"></div><span class="sess-total" id="sessTotal"></span></div>
+          <div class="spacer"></div><span class="sess-total" id="sessTotal"></span><button type="button" class="btn small ses-proj" id="sesProject" title="Proyectar la sesión en clase: fases con temporizador">▶ Proyectar</button></div>
         <div id="sessParts"></div>
         <button class="btn ghost small" id="sessAddPart" style="margin-top:4px">+ Añadir parte</button>
         <div class="ses-atts">
@@ -12147,10 +12469,11 @@ function sessionModal(iso, slotId){
   // partes del desarrollo: [{text, min}]
   let parts = sessionParts(s);
   let files = (s.files||[]).slice();
+  const spOpen = new Set();
 
   const wrap = openModal(inner, v=>{
     if(v.todoTxt) todoAdd({text:v.todoTxt.slice(0,200), due:iso, course:courseId||''});
-    const clean = parts.map(p=>({text:(p.text||'').trim(), min:p.min||0})).filter(p=>p.text);
+    const clean = cleanParts(parts);
     if(!v.title && !clean.length && !files.length && (!courseId || (ttPre && courseId===ttPre.courseId && aid===ttPre.areaId))){ delete state.sessions[key]; return; }
     const ses = {title:v.title||'', parts:clean, courseId:courseId, areaId:courseId?aid:''};
     if(files.length) ses.files = files;
@@ -12173,8 +12496,13 @@ function sessionModal(iso, slotId){
           <span class="sp-unit">min</span>
           <button type="button" class="sp-step" data-sp="more" data-i="${i}" title="+5 min">+</button>
         </div>
+        <button type="button" class="icon sp-more ${spOpen.has(i)?'on':''} ${p.grp||(p.steps||[]).some(Boolean)||p.note?'has':''}" data-sp="more-d" data-i="${i}" title="Para proyectar: agrupamiento, pasos y nota">${p.grp&&workSym(p.grp)?workSym(p.grp).ic:'⋯'}</button>
         <button type="button" class="icon sp-del" data-sp="del" data-i="${i}" title="Quitar esta parte">✕</button>
-      </div>`).join('');
+      </div>${spOpen.has(i)?`<div class="sp-x" data-i="${i}">
+        <div class="sp-xg"><span class="sp-xl">Cómo trabajan</span>${WORK_SYMS.filter(w=>w.g==='grupo').map(w=>`<button type="button" class="sp-gc ${p.grp===w.k?'on':''}" data-sp="grp" data-k="${w.k}" data-i="${i}" style="--sc:${w.c}">${w.ic} ${esc(w.es)}</button>`).join('')}</div>
+        <div class="sp-xs"><span class="sp-xl">Pasos en pantalla</span>${[0,1,2].map(j=>`<input class="inp" data-sp="step" data-j="${j}" data-i="${i}" value="${esc((p.steps||[])[j]||'')}" placeholder="${['Read your text','Underline key ideas','Circle difficult words'][j]}">`).join('')}</div>
+        <label class="sp-xn"><span class="sp-xl">Nota para ti</span><input class="inp" data-sp="note" data-i="${i}" value="${esc(p.note||'')}" placeholder="Solo la ves si abres las notas al proyectar"></label>
+      </div>`:''}`).join('');
     const total = parts.reduce((n,p)=>n+(Number(p.min)||0),0);
     const slotMin = sl ? slotMinutes(sl) : 0;
     totalBox.innerHTML = total
@@ -12187,12 +12515,16 @@ function sessionModal(iso, slotId){
     const i = Number(b.dataset.i);
     if(b.dataset.sp==='more'){ setMin(i, (Number(parts[i].min)||0)+5); }
     if(b.dataset.sp==='less'){ setMin(i, (Number(parts[i].min)||0)-5); }
-    if(b.dataset.sp==='del'){ parts.splice(i,1); if(!parts.length) parts.push({text:'',min:0}); drawParts(); }
+    if(b.dataset.sp==='del'){ parts.splice(i,1); const o = [...spOpen]; spOpen.clear(); o.forEach(k=>{ if(k<i) spOpen.add(k); if(k>i) spOpen.add(k-1); }); if(!parts.length) parts.push({text:'',min:0}); drawParts(); }
+    if(b.dataset.sp==='more-d'){ if(spOpen.has(i)) spOpen.delete(i); else spOpen.add(i); drawParts(); }
+    if(b.dataset.sp==='grp'){ parts[i].grp = parts[i].grp===b.dataset.k ? '' : b.dataset.k; drawParts(); }
   });
   wrap.querySelector('#sessParts').addEventListener('input', e=>{
     const b = e.target.closest('[data-sp]'); if(!b) return;
     const i = Number(b.dataset.i);
     if(b.dataset.sp==='text'){ parts[i].text = b.value; }
+    if(b.dataset.sp==='step'){ const st = (parts[i].steps||[]).slice(); while(st.length<3) st.push(''); st[Number(b.dataset.j)] = b.value; parts[i].steps = st; }
+    if(b.dataset.sp==='note'){ parts[i].note = b.value; }
     if(b.dataset.sp==='min'){ parts[i].min = Math.max(0, Math.min(180, Number(String(b.value).replace(/[^0-9]/g,''))||0));
       totalBox.innerHTML = ''; const total=parts.reduce((n,p)=>n+(Number(p.min)||0),0);
       const slotMin=sl?slotMinutes(sl):0;
@@ -12289,13 +12621,20 @@ function sessionModal(iso, slotId){
       e.preventDefault();
       // guarda lo escrito en la sesión antes de saltar al alta de tarea
       const v = vals(wrap);
-      const clean = parts.map(pp=>({text:(pp.text||'').trim(), min:pp.min||0})).filter(pp=>pp.text);
+      const clean = cleanParts(parts);
       if(v.title || clean.length || courseId)
         state.sessions[key] = {title:v.title||'', parts:clean, courseId:courseId, areaId:courseId?aid:''};
       wrap.remove(); save();
       openTaskPage({cid:courseId, aid:aid, dates:[{d:iso, t:sl?sl.from:''}], fromAgenda:true});
       return;
     }
+  });
+
+  wrap.querySelector('#sesProject').addEventListener('click', ev=>{
+    ev.preventDefault();
+    if(!cleanParts(parts).length){ const h = wrap.querySelector('#sessTotal'); h.innerHTML = '<b style="color:#B4232C">Escribe al menos una parte para proyectar.</b>'; return; }
+    wrap.querySelector('[data-ok]').click();      // guarda como «Guardar»
+    if(state.sessions[key]) projectSession(iso, slotId);
   });
 
   if(state.sessions[key]){
@@ -12306,7 +12645,7 @@ function sessionModal(iso, slotId){
       ev.preventDefault();
       // copia lo que hay escrito ahora mismo (aunque no se haya guardado)
       const v = vals(wrap);
-      const clean = parts.map(pp=>({text:(pp.text||'').trim(), min:pp.min||0})).filter(pp=>pp.text);
+      const clean = cleanParts(parts);
       state.sessions[key] = {title:v.title||'', parts:clean, courseId:courseId, areaId:courseId?aid:''};
       save(); wrap.remove(); copySession(iso, slotId);
     });
@@ -12474,6 +12813,7 @@ const actions = {
     sessionModal(t.dataset.iso, t.dataset.slot);
   },
   copySession(t){ copySession(t.dataset.iso, t.dataset.slot); },
+  projectSession(t){ projectSession(t.dataset.iso, t.dataset.slot); },
   clipDone(){ sessClip = null; render(); },
   editSchedule(){ scheduleModal(); },
   planSub(t){ if(t.dataset.id==='reuniones' && state.planSub==='reuniones'){ clearTimeout(mtTimer); mtCommit(); state.meetOpen = null; } state.planSub = t.dataset.id; save(); render(); },
